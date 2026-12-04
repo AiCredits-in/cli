@@ -1,0 +1,37 @@
+{
+  "name": "aicredits",
+  "version": "0.1.0",
+  "description": "Set up Claude Code, Codex CLI and OpenCode to use AICredits (pay for AI APIs in INR) in one command.",
+  "type": "module",
+  "bin": {
+    "aicredits": "bin/aicredits.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "aicredits",
+    "claude-code",
+    "codex",
+    "opencode",
+    "llm",
+    "india",
+    "upi",
+    "inr"
+  ],
+  "homepage": "https://aicredits.in",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AiCredits-in/cli.git"
+  },
+  "license": "MIT"
+}
