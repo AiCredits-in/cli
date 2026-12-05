@@ -25,6 +25,7 @@ export function backup(file) {
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   const dest = `${file}.aicredits-backup-${stamp}`;
   fs.copyFileSync(file, dest);
+  fs.chmodSync(dest, 0o600);
   return dest;
 }
 
