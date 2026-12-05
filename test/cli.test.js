@@ -10,6 +10,8 @@ import { claude } from '../src/tools/claude.js';
 import { codex } from '../src/tools/codex.js';
 import { opencode } from '../src/tools/opencode.js';
 import { shellProfile, writeEnvVar, removeEnvVar } from '../src/shell.js';
+import { backup } from '../src/files.js';
+import { VERSION } from '../src/constants.js';
 
 const BASE = 'https://api.aicredits.in';
 const KEY = 'sk-test-123';
@@ -260,4 +262,18 @@ test('claude: remove recognises any aicredits.in base url', () => {
   write('.claude/settings.json', JSON.stringify({ env: { ANTHROPIC_BASE_URL: 'https://api1.aicredits.in', FOO: '1' } }));
   assert.ok(claude.remove({ home, baseUrl: BASE }));
   assert.deepEqual(JSON.parse(read('.claude/settings.json')), { env: { FOO: '1' } });
+});
+
+test('backups are readable only by the owner, even when the original is not', () => {
+  const file = path.join(home, '.zshrc');
+  fs.writeFileSync(file, "export AICREDITS_API_KEY='sk-secret'\n", { mode: 0o644 });
+  fs.chmodSync(file, 0o644);
+  const saved = backup(file);
+  assert.ok(saved);
+  assert.equal(fs.statSync(saved).mode & 0o777, process.platform === 'win32' ? fs.statSync(saved).mode & 0o777 : 0o600);
+});
+
+test('VERSION comes from package.json', () => {
+  const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.equal(VERSION, pkg.version);
 });

@@ -1,4 +1,6 @@
-export const VERSION = '0.1.0';
+import { createRequire } from 'node:module';
+
+export const VERSION = createRequire(import.meta.url)('../package.json').version;
 export const DEFAULT_BASE_URL = 'https://api.aicredits.in';
 export const ENV_VAR = 'AICREDITS_API_KEY';
 export const KEYS_URL = 'https://aicredits.in/dashboard/keys?utm_source=cli';
