@@ -111,7 +111,7 @@ test('codex: sets default at top level, keeps tables, appends provider block', (
   const lines = t.split('\n');
   assert.match(lines[0], /^# aicredits previous: model = "gpt-5.5"/);
   assert.match(lines[1], /^model_provider = "aicredits"/);
-  assert.match(lines[2], /^model = "openai\/gpt-5.3-codex"/);
+  assert.match(lines[2], /^model = "openai\/gpt-6-luna"/);
   assert.ok(t.includes('approval_policy = "on-request"'));
   assert.ok(t.includes('[mcp_servers.t3]\ncommand = "t3"'));
   assert.ok(t.includes('[model_providers.aicredits]'));
@@ -120,7 +120,7 @@ test('codex: sets default at top level, keeps tables, appends provider block', (
   assert.ok(t.includes('wire_api = "responses"'));
   const firstTable = lines.findIndex((l) => l.startsWith('['));
   assert.ok(lines.slice(0, firstTable).every((l) => !l.startsWith('[')));
-  assert.deepEqual(codex.status({ home }), { configured: true, isDefault: true, model: 'openai/gpt-5.3-codex' });
+  assert.deepEqual(codex.status({ home }), { configured: true, isDefault: true, model: 'openai/gpt-6-luna' });
 });
 
 test('codex: running twice is idempotent and remove restores the old model', () => {
@@ -276,4 +276,27 @@ test('backups are readable only by the owner, even when the original is not', ()
 test('VERSION comes from package.json', () => {
   const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   assert.equal(VERSION, pkg.version);
+});
+
+test('claude: status tolerates a trailing slash on the base url', () => {
+  write('.claude/settings.json', JSON.stringify({ env: { ANTHROPIC_BASE_URL: 'https://api.aicredits.in/', ANTHROPIC_MODEL: 'm' } }));
+  assert.deepEqual(claude.status({ home, baseUrl: BASE }), { configured: true, model: 'm', conflict: false });
+});
+
+test('doctor falls back to the key stored in Claude settings', async () => {
+  write('.claude/settings.json', JSON.stringify({ env: { ANTHROPIC_BASE_URL: BASE, ANTHROPIC_AUTH_TOKEN: 'sk-stored-claude' } }));
+  let seen;
+  const d = deps({ checkKey: async (_b, k) => ((seen = k), { ok: true, balance: 42 }) });
+  assert.equal(await main(['doctor'], d), 0);
+  assert.equal(seen, 'sk-stored-claude');
+  assert.match(d.lines.join('\n'), /Wallet balance: ₹42\.00/);
+});
+
+test('doctor falls back to the key stored in OpenCode config', async () => {
+  fs.mkdirSync(path.join(home, '.config/opencode'), { recursive: true });
+  opencode.configure({ home, baseUrl: BASE, key: 'sk-stored-oc', models: null, makeDefault: true });
+  let seen;
+  const d = deps({ checkKey: async (_b, k) => ((seen = k), { ok: true, balance: 7 }) });
+  assert.equal(await main(['doctor'], d), 0);
+  assert.equal(seen, 'sk-stored-oc');
 });

@@ -1,6 +1,6 @@
 # aicredits
 
-Use **Claude Code**, **Codex CLI** and **OpenCode** with [AICredits](https://aicredits.in): one API key for Claude, GPT, Gemini, DeepSeek, GLM and 500+ more models, paid in rupees with UPI, cards or net banking, with a GST invoice on every top-up.
+Use **Claude Code**, **Codex CLI** and **OpenCode** with [AICredits](https://aicredits.in): one API key for Claude, GPT, Gemini, DeepSeek, GLM and 400+ more models, paid in rupees with UPI, cards or net banking, with a GST invoice on every top-up.
 
 ```bash
 npx aicredits init
@@ -42,6 +42,14 @@ Options for `init`:
 ## Editor tools
 
 Cursor, Cline, Continue, Zed and Aider keep keys in their own settings screens, so set them up there. Each has a two-minute guide in the [AICredits docs](https://aicredits.in/docs/community).
+
+## Agent skill
+
+Teach your coding agent how to pick a model, estimate rupee costs, set up AICredits and fix 401, 402 and 429 errors:
+
+```bash
+npx skills add AiCredits-in/cli
+```
 
 ## Budgets
 
