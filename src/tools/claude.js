@@ -61,8 +61,13 @@ export const claude = {
 
   status({ home, baseUrl }) {
     const env = readJson(this.file(home)).env ?? {};
-    if (env.ANTHROPIC_BASE_URL !== baseUrl) return { configured: false };
+    if (!isOurs(env.ANTHROPIC_BASE_URL, baseUrl)) return { configured: false };
     return { configured: true, model: env.ANTHROPIC_MODEL, conflict: Boolean(env.ANTHROPIC_API_KEY) };
+  },
+
+  storedKey({ home }) {
+    const env = readJson(this.file(home)).env ?? {};
+    return isOurs(env.ANTHROPIC_BASE_URL, '') && env.ANTHROPIC_AUTH_TOKEN ? env.ANTHROPIC_AUTH_TOKEN : null;
   },
 
   remove({ home, baseUrl }) {

@@ -60,6 +60,12 @@ export const opencode = {
     return { configured: true, model: config.model, isDefault: String(config.model ?? '').startsWith('aicredits/') };
   },
 
+  storedKey({ home }) {
+    const file = this.file(home);
+    if (file.endsWith('.jsonc')) return null;
+    return readJson(file).provider?.aicredits?.options?.apiKey || null;
+  },
+
   remove({ home }) {
     const file = this.file(home);
     if (file.endsWith('.jsonc')) return null;

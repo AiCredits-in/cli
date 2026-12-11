@@ -13,7 +13,7 @@ export const CLAUDE_MODELS = {
   haiku: 'anthropic/claude-haiku-5.5',
 };
 
-export const CODEX_DEFAULT_MODEL = 'openai/gpt-5.3-codex';
+export const CODEX_DEFAULT_MODEL = 'openai/gpt-6-luna';
 
 export const OPENCODE_MODELS = [
   'anthropic/claude-sonnet-5.5',

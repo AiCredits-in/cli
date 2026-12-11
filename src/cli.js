@@ -269,11 +269,11 @@ async function runDoctor(opts, io) {
     log('! ANTHROPIC_API_KEY is set; Claude Code may send each request twice.');
     for (const h of hits) log(`    ${rel(h, home)}`);
   }
-  const key = opts.key ?? process.env[ENV_VAR];
+  const key = opts.key ?? process.env[ENV_VAR] ?? claude.storedKey({ home }) ?? opencode.storedKey({ home });
   if (key) {
     const check = await io.checkKey(opts.baseUrl, key);
     if (check.ok && check.balance !== null) log(`\nWallet balance: ${formatINR(check.balance)}`);
-    else if (!check.ok && check.reason === 'invalid') log(`\n✗ The key in ${ENV_VAR} was rejected.`);
+    else if (!check.ok && check.reason === 'invalid') log(`\n✗ The AICredits key was rejected.`);
     else if (!check.ok) log(`\n! Could not reach the API: ${check.message}`);
   }
   return 0;
